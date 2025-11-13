@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2025 Fall League Youth Hockey Registration</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background-color: #f7f9fc;
+      color: #222;
+    }
+    h1 {
+      text-align: center;
+      text-transform: uppercase;
+      color: #004080;
+    }
+    form {
+      background: #fff;
+      padding: 25px;
+      border-radius: 8px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+      max-width: 900px;
+      margin: auto;
+    }
+    .form-section {
+      margin-bottom: 25px;
+      border-bottom: 1px solid #ccc;
+      padding-bottom: 15px;
+    }
+    label {
+      display: inline-block;
+      width: 250px;
+      margin: 6px 0;
+      font-weight: bold;
+      vertical-align: middle;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="number"],
+    input[type="date"],
+    select {
+      width: 300px;
+      padding: 5px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      vertical-align: middle;
+    }
+    p {
+      margin: 10px 0;
+      line-height: 1.6;
+    }
+    .equipment label {
+      width: auto;
+      margin-right: 10px;
+      font-weight: normal;
+    }
+    .signature input {
+      width: 250px;
+    }
+    .footer-note {
+      text-align: center;
+      font-weight: bold;
+      color: #b30000;
+      margin-top: 20px;
+    }
+    .glove-sizes {
+      margin-left: 10px;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      label { display: block; width: auto; margin-bottom: 6px; }
+      input[type="text"], input[type="email"], input[type="tel"], input[type="number"], input[type="date"], select { width: 100%; }
+      .glove-sizes { display: block; margin-top: 6px; }
+    }
+  </style>
+</head>
+<body>
+  <h1>2025 Fall League Youth Hockey Registration</h1>
+  <form id="registrationForm" method="post" action="#" novalidate>
+    <div class="form-section">
+      <label for="player_name">Player's Name:</label>
+      <input id="player_name" type="text" name="player_name" required><br>
+
+      <label for="parent_name">Parent/Guardian:</label>
+      <input id="parent_name" type="text" name="parent_name" required><br>
+
+      <label for="phone">Phone #:</label>
+      <input id="phone" type="tel" name="phone" placeholder="555-555-5555" pattern="[0-9+\-\s()]{7,}" required><br>
+
+      <label for="email">Email:</label>
+      <input id="email" type="email" name="email" required>
+    </div>
+
+    <div class="form-section">
+      <p><strong>Games:</strong> Thursday evenings at 6PM. Bad weather make-up games will be the following Saturday morning.</p>
+      <p><strong>Rules:</strong> Games are played under USA Ball Hockey rules. Each player must be a USA Ball Hockey registrant. Registration is valid Jan 1 – Dec 31.</p>
+      <p><strong>Parents:</strong> Register players at <a href="https://www.usaballhockey.com" target="_blank" rel="noopener noreferrer">USABALLHOCKEY.COM</a></p>
+      <p><strong>USA Ball Hockey Registration Fee:</strong> $30</p>
+
+      <p><strong>League Registration Fees & Dates:</strong><br>
+        5/1/25 – 8/8/25 → $55/player<br>
+        8/9/25 – 8/30/25 → $65/player<br>
+        8/31/25 – 9/6/25 → $75/player<br>
+        8/31/25 – 9/10/25 → $85/player<br>
+        Late registrations (if permitted): $100/player — <em>last call 9/15/25</em>
+      </p>
+    </div>
+
+    <div class="form-section">
+      <p><strong>Equipment Required:</strong> Hockey gloves (or suitable gloves), helmet with cage, shin pads (soccer pads acceptable), and stick.</p>
+      <p>We are a Mylec dealer offering discounted equipment — please check the items your player needs to order:</p>
+
+      <div class="equipment" aria-label="equipment selection">
+        <label><input id="helmet" type="checkbox" name="equipment" value="helmet" data-price="40"> Helmet ($40)</label><br>
+
+        <label><input id="gloves" type="checkbox" name="equipment" value="gloves" data-price="25"> Gloves ($25)</label>
+        <span class="glove-sizes" id="gloveSizeGroup" aria-hidden="true" style="display:none;">
+          Size:
+          <label><input type="radio" name="glove_size" value="S" disabled>S</label>
+          <label><input type="radio" name="glove_size" value="M" disabled>M</label>
+          <label><input type="radio" name="glove_size" value="L" disabled>L</label>
+        </span>
+        <br>
+
+        <label><input id="stick" type="checkbox" name="equipment" value="stick" data-price="25"> Stick ($25)</label><br>
+
+        <label><input id="shin_pads" type="checkbox" name="equipment" value="shin_pads" data-price="25"> Shin Pads ($25)</label>
+        Size (measurement): <input id="shin_size" type="text" name="shin_size">
+      </div>
+    </div>
+
+    <div class="form-section signature">
+      <p>
+        I, <input id="guardian_signature_name" type="text" name="guardian_signature_name" placeholder="Parent/Guardian Name" required>, give my player
+        <input id="player_signature_name" type="text" name="player_signature_name" placeholder="Player Name" required> permission to play in the Fall Youth Hockey season (9/11 – 12/4).
+      </p>
+      <label for="signature">Signature:</label> <input id="signature" type="text" name="signature" required><br>
+      <label for="signature_date">Date:</label> <input id="signature_date" type="date" name="signature_date" required>
+    </div>
+
+    <div class="form-section">
+      <label for="registration_fee">Registration Period / Fee:</label>
+      <select id="registration_fee" name="registration_fee" required>
+        <option value="55">5/1/25 – 8/8/25 — $55</option>
+        <option value="65">8/9/25 – 8/30/25 — $65</option>
+        <option value="75">8/31/25 – 9/6/25 — $75</option>
+        <option value="85">8/31/25 – 9/10/25 — $85</option>
+        <option value="100">Late (if permitted) — $100</option>
+      </select><br>
+
+      <label for="equipment_total">Equipment Total:</label>
+      <input id="equipment_total" type="number" name="equipment_total" step="0.01" min="0" value="0" readonly><br>
+
+      <label for="total_due">Total Due:</label>
+      <input id="total_due" type="number" name="total_due" step="0.01" min="0" value="0" readonly><br>
+
+      <label for="amount_received">Amount Received:</label>
+      <input id="amount_received" type="number" name="amount_received" step="0.01" min="0" value="0"><br>
+
+      <label for="balance_due">Balance Due:</label>
+      <input id="balance_due" type="number" name="balance_due" step="0.01" min="0" value="0" readonly><br>
+
+      <label for="date_received">Date Received:</label>
+      <input id="date_received" type="date" name="date_received">
+    </div>
+
+    <div style="text-align:center; margin-top:12px;">
+      <button type="submit">Submit Registration</button>
+    </div>
+
+    <div class="footer-note">
+      <p>ALL PAYMENTS DUE BY 9/11/2025</p>
+      <p>Cash or checks made payable to <strong>Tringali Hockey</strong></p>
+    </div>
+  </form>
+
+  <script>
+    (function () {
+      const glovesCheckbox = document.getElementById('gloves');
+      const gloveSizeGroup = document.getElementById('gloveSizeGroup');
+      const equipmentCheckboxes = Array.from(document.querySelectorAll('.equipment input[type="checkbox"][data-price]'));
+      const registrationFeeSelect = document.getElementById('registration_fee');
+      const equipmentTotalInput = document.getElementById('equipment_total');
+      const totalDueInput = document.getElementById('total_due');
+      const amountReceivedInput = document.getElementById('amount_received');
+      const balanceDueInput = document.getElementById('balance_due');
+
+      function updateGloveSizeVisibility() {
+        const show = glovesCheckbox.checked;
+        gloveSizeGroup.style.display = show ? 'inline-block' : 'none';
+        Array.from(gloveSizeGroup.querySelectorAll('input[type="radio"]')).forEach(r => r.disabled = !show);
+      }
+
+      function currency(n) {
+        return Math.round(n * 100) / 100;
+      }
+
+      function computeTotals() {
+        const equipmentTotal = equipmentCheckboxes.reduce((sum, el) => {
+          return sum + (el.checked ? parseFloat(el.dataset.price || 0) : 0);
+        }, 0);
+        equipmentTotalInput.value = currency(equipmentTotal).toFixed(2);
+
+        const registrationFee = parseFloat(registrationFeeSelect.value || 0);
+        const total = currency(equipmentTotal + registrationFee);
+        totalDueInput.value = total.toFixed(2);
+
+        const received = parseFloat(amountReceivedInput.value || 0);
+        const balance = Math.max(0, currency(total - received));
+        balanceDueInput.value = balance.toFixed(2);
+      }
+
+      // Wire events
+      glovesCheckbox.addEventListener('change', () => {
+        updateGloveSizeVisibility();
+        computeTotals();
+      });
+      equipmentCheckboxes.forEach(cb => cb.addEventListener('change', computeTotals));
+      registrationFeeSelect.addEventListener('change', computeTotals);
+      amountReceivedInput.addEventListener('input', computeTotals);
+
+      // Init
+      updateGloveSizeVisibility();
+      computeTotals();
+
+      // Basic form submit handler - prevents submit if required fields invalid and shows built-in validation UI
+      document.getElementById('registrationForm').addEventListener('submit', function (e) {
+        if (!this.checkValidity()) {
+          // Let browser show validation UI
+          return;
+        }
+        // Allow submit to proceed (action="#" will keep page) or wire to backend here
+      });
+    })();
+  </script>
+</body>
+</html>
